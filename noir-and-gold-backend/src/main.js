@@ -35,10 +35,14 @@ async function bootstrap(port = parseInt(process.env.PORT, 10) || 3000, host = p
   app.useStaticAssets(path.resolve(__dirname, '../../noir-and-gold-frontend/dist'));
 
   // ── CORS ──────────────────────────────────────────────────────────────────
-  const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:5173';
+  const frontendUrls = (process.env.FRONTEND_URL || 'http://localhost:5173')
+    .split(',')
+    .map((origin) => origin.trim().replace(/\/+$/, ''))
+    .filter(Boolean);
   const isProd = process.env.NODE_ENV === 'production';
+  if (isProd) app.getHttpAdapter().getInstance().set('trust proxy', 1);
   app.enableCors({
-    origin:      isProd ? [frontendUrl, 'http://localhost:3000'] : true,
+    origin:      isProd ? [...frontendUrls, 'http://localhost:3000'] : true,
     methods:     ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
     credentials: true,
   });

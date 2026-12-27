@@ -6,6 +6,8 @@
     "build": "npm --prefix noir-and-gold-frontend run build && npm --prefix noir-and-gold-backend run build",
     "start": "npm --prefix noir-and-gold-frontend run build && node start.cjs --port=3002",
     "start:3002": "npm --prefix noir-and-gold-frontend run build && node start.cjs --port=3002 --open",
+    "start:prod": "node noir-and-gold-backend/dist/main",
+    "package:azure": "node scripts/package-azure.cjs",
     "studio": "npm --prefix noir-and-gold-backend run studio",
     "db:stop": "npm --prefix noir-and-gold-backend run db:stop"
   }
